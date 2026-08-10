@@ -1,18 +1,18 @@
-# Application package
+﻿# Application package
 
 The canonical application lives here. The repository-level
 [README](../README.md) is the public project story and quickstart.
 
 ## Layout
 
-- `backend/api/` — FastAPI composition, routers, and application services
-- `backend/core/opc_mis/` — domain contracts, agents, workflow, persistence,
+- `backend/api/` â€” FastAPI composition, routers, and application services
+- `backend/core/opc_mis/` â€” domain contracts, agents, workflow, persistence,
   masking, and provider routing
-- `frontend/` — Founder workspace and static assets
-- `infra/supabase/` — optional managed-persistence migrations
-- `scripts/` — local launcher, migration, diagnostics, and validation tools
-- `tests/` — unit, contract, integration, and UI-semantic tests
-- `runtime/` — local SQLite/documents/exports; intentionally ignored by Git
+- `frontend/` â€” Founder workspace and static assets
+- `infra/supabase/` â€” optional managed-persistence migrations
+- `scripts/` â€” local launcher, migration, diagnostics, and validation tools
+- `tests/` â€” unit, contract, integration, and UI-semantic tests
+- `runtime/` â€” local SQLite/documents/exports; intentionally ignored by Git
 
 ## Local development
 
@@ -41,3 +41,4 @@ Run tests from this directory so `pytest.ini` can configure the Python paths:
 
 Runtime data and credentials are local deployment concerns. Do not commit
 `.env`, SQLite files, uploaded documents, or generated exports.
+

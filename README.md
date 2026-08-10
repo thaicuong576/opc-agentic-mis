@@ -1,4 +1,4 @@
-# MIS Talent Finals — Agentic MIS Decision Workspace
+﻿# MIS Talent Finals â€” Agentic MIS Decision Workspace
 
 > The competition port behind a national MIS Talent champion project.
 
@@ -11,7 +11,7 @@ challenge, approve, revise, and audit.
 
 ## The competition story
 
-The live case follows **Liên hiệp HTX Xanh (CUS-005)** and **CON-004**: a
+The live case follows **LiÃªn hiá»‡p HTX Xanh (CUS-005)** and **CON-004**: a
 cooperative-network rollout across 20 provinces.
 
 - Contract value: **4.2B VND**
@@ -34,7 +34,7 @@ The workflow is deliberately more than a single LLM call:
 4. Use OpenAI to normalize the confirmed intake into typed structures.
 5. Resolve entities and enforce an Evidence Gate.
 6. Run the three bounded agents in sequence:
-   **Data & Finance → Risk & Compliance → Decision & Partner**.
+   **Data & Finance â†’ Risk & Compliance â†’ Decision & Partner**.
 7. Apply seven Governance Rules, calculate Decision Score and Recommendation Confidence.
 8. Stop at a Founder Approval Gate when the case needs a human decision.
 9. Persist version lineage, runtime trace, and a submission-safe audit export.
@@ -83,7 +83,7 @@ first affected stage.
 
 ![Crisis Card revision dialog](assets/crisis-card.png)
 
-For this case, only **Finance → Risk → Decision** reruns. Intake, masking, and
+For this case, only **Finance â†’ Risk â†’ Decision** reruns. Intake, masking, and
 normalization remain unchanged; V1 artifacts are preserved and V2 is linked
 back to its parent.
 
@@ -125,15 +125,15 @@ to human review instead of becoming confident-looking output.
 
 ## Repository layout
 
-- `app/backend/api/` — FastAPI composition, routers, and application services
-- `app/backend/core/opc_mis/` — domain contracts, agents, workflow,
+- `app/backend/api/` â€” FastAPI composition, routers, and application services
+- `app/backend/core/opc_mis/` â€” domain contracts, agents, workflow,
   persistence, masking, and provider routing
-- `app/frontend/` — Founder workspace and static assets
-- `app/tests/` — unit, contract, integration, and UI-semantic tests
-- `data/` — bundled Team Pack workbook
-- `app/infra/supabase/` — optional managed-persistence migrations
-- `Dockerfile` / `docker-compose.yml` — reproducible container deployment
-- `app/runtime/` — local SQLite/documents/exports; intentionally ignored by Git
+- `app/frontend/` â€” Founder workspace and static assets
+- `app/tests/` â€” unit, contract, integration, and UI-semantic tests
+- `data/` â€” bundled Team Pack workbook
+- `app/infra/supabase/` â€” optional managed-persistence migrations
+- `Dockerfile` / `docker-compose.yml` â€” reproducible container deployment
+- `app/runtime/` â€” local SQLite/documents/exports; intentionally ignored by Git
 
 ## Run locally
 
@@ -174,3 +174,4 @@ configuring real credentials.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
