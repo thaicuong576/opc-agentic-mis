@@ -1,0 +1,9 @@
+.audit-filters { grid-template-columns:repeat(5,minmax(120px,1fr)) auto; }
+.audit-summary { padding:0 2px; color:var(--muted); }
+.audit-pagination { justify-content:flex-end; }
+.audit-detail { position:fixed; z-index:20; right:20px; bottom:20px; width:min(560px,calc(100vw - 40px)); max-height:72vh; overflow:auto; padding:18px; border:1px solid var(--line); border-radius:16px; background:var(--paper); box-shadow:0 18px 50px rgba(0,32,38,.18); }
+.audit-detail dl { display:grid; grid-template-columns:100px 1fr; gap:6px 10px; }
+.audit-detail dt { color:var(--muted); }.audit-detail dd { margin:0; overflow-wrap:anywhere; }
+.audit-detail pre { overflow:auto; padding:12px; border-radius:10px; background:#edf3f1; font-size:11px; white-space:pre-wrap; }
+@media(max-width:1100px){.audit-filters{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.audit-filters{grid-template-columns:1fr}.audit-room .config-room-header{align-items:stretch}.audit-detail{right:10px;bottom:10px;width:calc(100vw - 20px)}}

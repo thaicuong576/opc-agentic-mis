@@ -1,0 +1,5 @@
+.config-toolbar { display:grid; grid-template-columns:minmax(240px,1fr) minmax(160px,.35fr) minmax(160px,.35fr) auto; gap:10px; align-items:end; padding:14px; border:1px solid var(--line); border-radius:14px; background:var(--paper); }
+.result-count,.config-source { align-self:center; color:var(--muted); font-size:12px; }
+.config-source { padding:10px 2px; }
+@media(max-width:900px){.config-toolbar{grid-template-columns:1fr 1fr}.result-count{grid-column:1/-1}}
+@media(max-width:600px){.config-toolbar{grid-template-columns:1fr}}

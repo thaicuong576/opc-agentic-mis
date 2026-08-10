@@ -1,0 +1,42 @@
+.config-room { display:grid; gap:16px; color:var(--ink); }
+.config-room * { min-width:0; }
+.config-room-header,.config-panel-heading,.config-actions,.audit-summary,.audit-pagination { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+.config-room-header h2,.config-panel-heading h3 { margin:4px 0; }
+.config-room-header p,.config-panel-heading p { margin:4px 0 0; color:var(--muted); }
+.config-eyebrow { color:var(--teal); font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+.config-actions { flex-wrap:wrap; align-items:center; }
+.config-actions button,.config-room button { min-height:34px; padding:7px 12px; border:1px solid var(--line); border-radius:10px; background:var(--paper); color:var(--ink); font-weight:750; cursor:pointer; }
+.config-room button.primary { border-color:var(--teal); background:var(--teal); color:white; }
+.config-room button:disabled { cursor:not-allowed; opacity:.45; }
+.read-only-badge,.status-chip { display:inline-flex; align-items:center; min-height:28px; padding:5px 9px; border:1px solid var(--line); border-radius:999px; color:var(--muted); font-size:11px; font-weight:800; }
+.status-chip.is-active { border-color:#a8d8d2; background:#e8f5f2; color:var(--teal); }
+.config-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.partners-room .config-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.governance-room .config-kpis { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.config-kpis article,.config-panel,.publish-panel { border:1px solid var(--line); border-radius:14px; background:var(--paper); padding:16px; }
+.config-kpis article { border-top:3px solid var(--teal); }
+.config-kpis span,.config-kpis strong { display:block; }
+.config-kpis span { color:var(--muted); font-size:12px; }
+.config-kpis strong { margin-top:8px; font-size:18px; overflow-wrap:anywhere; }
+.config-panel { padding:0; overflow:hidden; }
+.config-panel-heading { padding:16px; border-bottom:1px solid var(--line); }
+.config-table-wrap { overflow:auto; }
+.config-table { width:100%; border-collapse:collapse; font-size:12px; }
+.config-table th,.config-table td { padding:12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+.config-table th { background:var(--paper-2); color:var(--muted); font-size:10px; letter-spacing:.05em; text-transform:uppercase; }
+.config-table td strong,.config-table td span,.config-table td code { display:block; }
+.config-table td span { margin-top:4px; color:var(--muted); }
+.config-table input,.config-table select,.config-toolbar input,.config-toolbar select,.publish-panel input { width:100%; min-height:36px; border:1px solid var(--line); border-radius:8px; background:var(--paper); padding:7px 9px; }
+.rule-expression { display:grid; grid-template-columns:1.4fr .6fr .8fr 1fr; gap:5px; min-width:460px; }
+.publish-panel { display:grid; grid-template-columns:1fr minmax(220px,.6fr) auto; gap:16px; align-items:end; border-color:#d6b574; background:#fff9ec; }
+.publish-panel label,.config-toolbar label { display:grid; gap:5px; color:var(--muted); font-size:11px; font-weight:750; }
+.publish-panel small { display:block; color:var(--danger); }
+.is-valid { color:var(--teal); font-weight:800; }.is-invalid,.config-alert.is-error,.config-room-state.is-error { color:var(--danger); }
+.config-alert,.config-room-state { padding:14px; border:1px solid var(--line); border-radius:12px; background:var(--paper); }
+.version-list { display:grid; }
+.version-list article { display:grid; grid-template-columns:150px 1fr 150px 180px; gap:12px; padding:12px 16px; border-bottom:1px solid var(--line); align-items:center; }
+.version-list span,.version-list time { color:var(--muted); }
+.config-toggle { display:flex; gap:6px; align-items:center; }
+.config-toggle input { width:auto; min-height:auto; }
+@media(max-width:1000px){.config-kpis{grid-template-columns:repeat(2,1fr)}.publish-panel{grid-template-columns:1fr}.version-list article{grid-template-columns:1fr 1fr}.config-room-header{flex-direction:column}}
+@media(max-width:640px){.config-kpis{grid-template-columns:1fr}.config-actions{justify-content:flex-start}.version-list article{grid-template-columns:1fr}.config-room-header h2{font-size:24px}}

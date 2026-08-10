@@ -1,0 +1,21 @@
+:root {
+  --paper: #f7f3ea;
+  --paper-2: #fffdf8;
+  --ink: #111615;
+  --muted: #59615f;
+  --line: #ded6c9;
+  --line-strong: #b9aea0;
+  --teal: #053f46;
+  --teal-soft: #e4f0ef;
+  --red: #d7271e;
+  --red-soft: #fde7e2;
+  --amber: #ba6b13;
+  --amber-soft: #fff0d8;
+  --green: #0c736c;
+  --green-soft: #dff1ed;
+  --grey: #4e5755;
+  --grey-soft: #eaebe8;
+  --shadow: 0 20px 60px rgb(31 26 18 / 0.1);
+  --radius: 18px;
+  --radius-sm: 10px;
+}

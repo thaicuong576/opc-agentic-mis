@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OPC Agentic MIS | MIS Talent 2026 | Team Roblox</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/static/styles/tokens.css" />
+    <link rel="stylesheet" href="/static/styles/base.css" />
+    <link rel="stylesheet" href="/static/styles/shell.css?v=52" />
+    <link rel="stylesheet" href="/static/styles/components.css" />
+    <link rel="stylesheet" href="/static/styles/rooms/overview-room.css?v=71" />
+    <link rel="stylesheet" href="/static/styles/rooms/decision-report-room.css?v=87" />
+    <link rel="stylesheet" href="/static/styles/rooms/revision-composer.css?v=71" />
+    <link rel="stylesheet" href="/static/styles/rooms/input-data-room.css?v=57" />
+    <link rel="stylesheet" href="/static/styles/rooms/agent-workflow-console.css?v=72" />
+    <link rel="stylesheet" href="/static/styles/rooms/governance-rules-room.css?v=55" />
+    <link rel="stylesheet" href="/static/styles/rooms/financial-partners-room.css?v=55" />
+    <link rel="stylesheet" href="/static/styles/rooms/audit-log-room.css?v=55" />
+    <link rel="stylesheet" href="/static/styles/rooms/product-docs-room.css?v=5" />
+  </head>
+  <body class="auth-pending">
+    <div class="workspace">
+      <aside class="sidebar" id="workspace-sidebar" aria-label="Điều hướng dashboard">
+        <div class="brand">
+          <div class="mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div>
+            <strong>OPC Agentic MIS</strong>
+            <small>MIS Talent 2026 - Team Roblox</small>
+          </div>
+        </div>
+
+        <nav class="nav-group" id="room-navigation" aria-label="Không gian làm việc">
+          <p class="nav-label">HỒ SƠ</p>
+          <button class="nav-button active" type="button" data-room="overview">
+            <span class="nav-icon">01</span>
+            <span class="nav-copy"><strong>Tổng quan hồ sơ</strong><span>Theo dõi và quyết định</span></span>
+          </button>
+          <button class="nav-button" type="button" data-room="input">
+            <span class="nav-icon">02</span>
+            <span class="nav-copy"><strong>Input Data</strong><span>Hồ sơ &rarr; extract &rarr; chuẩn hóa</span></span>
+          </button>
+          <button class="nav-button" type="button" data-room="agents">
+            <span class="nav-icon">03</span>
+            <span class="nav-copy"><strong>Agent Workflow</strong><span>Phân tích và bàn giao</span></span>
+          </button>
+          <p class="nav-label">QUY TẮC &amp; ĐỐI TÁC</p>
+          <button class="nav-button" type="button" data-room="governance">
+            <span class="nav-icon">04</span>
+            <span class="nav-copy"><strong>Governance Rules</strong><span>Phiên bản quy tắc vận hành</span></span>
+          </button>
+          <button class="nav-button" type="button" data-room="partners">
+            <span class="nav-icon">05</span>
+            <span class="nav-copy"><strong>Financial Partners</strong><span>Danh mục sản phẩm read-only</span></span>
+          </button>
+          <p class="nav-label">NHẬT KÝ</p>
+          <button class="nav-button" type="button" data-room="audit">
+            <span class="nav-icon">06</span>
+            <span class="nav-copy"><strong>Audit Log</strong><span>Truy vết hành động hệ thống</span></span>
+          </button>
+          <a class="nav-button" href="#docs" data-room="docs" onclick="window.OPCMISNavigateToRoom('docs')">
+            <span class="nav-icon">07</span>
+            <span class="nav-copy"><strong>Tài liệu</strong><span>Kiến trúc &amp; kiểm soát</span></span>
+          </a>
+        </nav>
+
+        <div class="sidebar-foot">
+          <span class="sidebar-status"><i></i>Runtime sẵn sàng</span>
+          <div class="state-switcher" id="state-switcher" aria-label="Provider runtime"></div>
+          <div class="sidebar-account" id="sidebar-account" aria-label="Tài khoản hiện tại"></div>
+        </div>
+      </aside>
+
+      <div class="sidebar-edge-zone" aria-hidden="false">
+        <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-controls="workspace-sidebar" aria-expanded="true" aria-label="Thu gọn sidebar">
+          <span aria-hidden="true">‹</span>
+        </button>
+      </div>
+      <div class="sidebar-resize-handle" id="sidebar-resize-handle" role="separator" aria-label="Điều chỉnh độ rộng sidebar" aria-controls="workspace-sidebar" aria-orientation="vertical" aria-valuemin="240" aria-valuemax="420" aria-valuenow="288" tabindex="0"></div>
+
+      <main class="main-shell">
+        <header class="topbar">
+          <div class="page-heading">
+            <span class="page-kicker" id="room-kicker">Founder Console</span>
+            <h1 id="room-heading">Tổng quan hồ sơ</h1>
+            <p id="room-subtitle">Theo dõi tình trạng hồ sơ và quyết định cần Founder hành động.</p>
+          </div>
+        </header>
+
+        <section class="content-grid">
+          <article class="focus-panel" id="focus-panel" aria-live="polite"></article>
+        </section>
+      </main>
+    </div>
+
+    <!-- Room UI templates loaded dynamically -->
+    <script src="/static/rooms/decision-report-room.js?v=87"></script>
+    <script src="/static/rooms/revision-composer.js?v=71"></script>
+    <script src="/static/rooms/overview-room.js?v=77"></script>
+    <script src="/static/rooms/input-data-room.js?v=80"></script>
+    <script src="/static/rooms/agent-terminal.js?v=72"></script>
+    <script src="/static/rooms/agent-workflow-console.js?v=74"></script>
+    <script src="/static/rooms/governance-rules-room.js?v=55"></script>
+    <script src="/static/rooms/financial-partners-room.js?v=55"></script>
+    <script src="/static/rooms/audit-log-room.js?v=55"></script>
+    <script src="/static/rooms/product-docs-room.js?v=5"></script>
+
+    <!-- Modern Modular JS ecosystem entry point -->
+    <script type="module" src="/static/app/app.js?v=90"></script>
+  </body>
+</html>

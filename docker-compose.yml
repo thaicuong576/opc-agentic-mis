@@ -1,0 +1,143 @@
+﻿name: ${COMPOSE_PROJECT_NAME:-mis-talent-finals}
+
+services:
+  app:
+    image: ${APP_IMAGE_REPOSITORY:-mis-talent-finals}:${IMAGE_TAG:-latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    init: true
+    env_file:
+      - .env
+    environment:
+      OPC_WORKBOOK_PATH: /app/data/MISTalent2026_OPC_AgenticAI_TeamPack_v3.xlsx
+      OPC_RUNTIME_DB_PATH: /app/app/runtime/db/opc_mis.db
+      OPC_DOCUMENT_STORAGE_PATH: /app/app/runtime/documents/case-documents
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    command:
+      - python
+      - -m
+      - uvicorn
+      - backend.api.app:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --workers
+      - "1"
+      - --proxy-headers
+      - --forwarded-allow-ips=*
+      - --log-level
+      - ${APP_LOG_LEVEL:-info}
+    ports:
+      - "${HOST_BIND:-127.0.0.1}:${HOST_PORT:-8006}:8000"
+    volumes:
+      - runtime_data:/app/app/runtime
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    stop_grace_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    networks:
+      default: {}
+      nops-internal:
+        aliases:
+          - ${APP_NETWORK_ALIAS:-mistalent-finals-app}
+
+  # Optional, private sensitive-span detector. Start only with
+  # COMPOSE_PROFILES=security-detector; it has no host port and never receives
+  # requests from outside Docker's internal network.
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["security-detector"]
+    restart: unless-stopped
+    volumes:
+      - qwen_models:/root/.ollama
+    # The detector is part of the Finals runtime; reserve the host NVIDIA GPU
+    # explicitly instead of relying on NVIDIA_* environment variables alone.
+    # Docker then mounts /dev/nvidia* into Ollama and it can select CUDA.
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    expose:
+      - "11434"
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  qwen-detector:
+    image: ${APP_IMAGE_REPOSITORY:-mis-talent-finals}:${IMAGE_TAG:-latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: ["security-detector"]
+    restart: unless-stopped
+    init: true
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      OPC_QWEN_MODEL: ${OPC_QWEN_MODEL:-qwen2.5:1.5b}
+      OLLAMA_TIMEOUT_SECONDS: ${OLLAMA_TIMEOUT_SECONDS:-30}
+      QWEN_DETECTOR_MAX_TEXT_CHARS: ${QWEN_DETECTOR_MAX_TEXT_CHARS:-50000}
+    command: ["python", "-m", "uvicorn", "backend.api.qwen_detector:app", "--host", "0.0.0.0", "--port", "8080", "--workers", "1", "--no-access-log"]
+    depends_on:
+      - ollama
+    expose:
+      - "8080"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import json, urllib.request; assert json.load(urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=4))['status'] == 'ok'"
+      interval: 20s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  qwen-model-init:
+    image: ollama/ollama:latest
+    profiles: ["security-detector"]
+    restart: on-failure
+    depends_on:
+      - ollama
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      OPC_QWEN_MODEL: ${OPC_QWEN_MODEL:-qwen2.5:1.5b}
+    command: ["pull", "${OPC_QWEN_MODEL:-qwen2.5:1.5b}"]
+
+volumes:
+  runtime_data:
+    name: ${RUNTIME_VOLUME_NAME:-mis-talent-finals-runtime}
+  qwen_models:
+    name: ${QWEN_VOLUME_NAME:-mis-talent-finals-qwen-models}
+
+networks:
+  nops-internal:
+    external: true
+    name: nops-internal
+
